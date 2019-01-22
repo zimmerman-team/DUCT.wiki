@@ -1,4 +1,4 @@
-## Sample GraphQL mutations.
+## Example GraphQL mutations.
 -------
 * __Mutation for Indicator.__
 ```
