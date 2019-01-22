@@ -1,4 +1,4 @@
-## Sample GraphQL queries.
+## Example GraphQL queries.
 -------
 
 * __Query for Indicator.__
