@@ -103,3 +103,18 @@ mutation file($input: FileMutationInput!) {
   "file": "datasets/AIDSinfotest.csv"
 }}
 ```
+* __Mutation for FileTags.__
+```
+# Mutation:
+mutation fileSource($input: FileSourceMutationInput!) {
+  fileSource(input: $input) {
+    id
+    name
+  }
+}
+ 
+# Mutation Variable:
+{"input": {
+  "name": "Aidsfonds"
+}}
+```
