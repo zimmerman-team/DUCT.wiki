@@ -200,4 +200,96 @@ mutation surveyData($input: SurveyDataMutationInput!) {
   "editSheet": "Don't know",
   "dataCleaningTechniques": ["Check for outliers"]
 }}
+
+# Default values of the SurveyData
+# Choices Values
+HAVE_TESTED_CHOICES = (
+    ('Yes', 'Yes'),
+    ('No', 'No'),
+    ('Don\'t know', 'Don\'t know'),
+)
+
+WHO_TESTED_CHOICES = (
+    ('Enumerators', 'Enumerators'),
+    ('Colleagues', 'Colleagues'),
+    ('Respondents', 'Respondents'),
+    (
+        'Representative group of respondents',
+        'Representative group of respondents'
+    ),
+)
+
+CONSINDERED_SENSITIVE_CHOICES = (
+    ('Yes', 'Yes'),
+    ('No', 'No'),
+    ('Don\'t know', 'Don\'t know'),
+)
+
+HOW_SELECT_RESPONDENTS_CHOICES = (
+    ('Simple random sampling', 'Simple random samplimng'),
+    ('Stratified sampling', 'Stratified sampling'),
+    ('Cluster sampling', 'Cluster sampling'),
+    ('Systematic sampling', 'Systematic sampling'),
+    ('Multistage sampling', 'Multistage sampling'),
+    ('Other', 'Other'),
+)
+
+CLEANING_TECHNIQUES_CHOICES = (
+    ('Check for outliers', 'Check for outliers'),
+    (
+        'Delete rows/columns with missing data',
+        'Delete rows/columns with missing data'
+    ),
+    ('Check of geodata', 'Check of geodata'),
+    (
+        'Check consistency datatype per column',
+        'Check consistency datatype per column'
+    ),
+    (
+        'Join, delimite or concatenate data',
+        'Join, delimite or concatenate data'
+    ),
+    ('Other', 'Other'),
+)
+
+# SurveyData model with choices values
+class SurveyData(models.Model):
+    have_you_tested_tool = models.CharField(
+        max_length=100,
+        help_text='Have you tested the tool in a pilot or with '
+                  'a test group before conducting it?',
+        choices=HAVE_TESTED_CHOICES)
+    who_did_you_test_with = MultiSelectField(
+        choices=WHO_TESTED_CHOICES,
+        help_text='With who did you test the tool?')
+    considered_senstive = models.CharField(
+        max_length=100,
+        help_text='The data contains information which can be considered '
+                  'senstive? (f.e. financial, health,'
+                  ' food security information)',
+        choices=CONSINDERED_SENSITIVE_CHOICES)
+    staff_trained = models.CharField(
+        max_length=100,
+        help_text='Staff was trained on how to ask the sensitive '
+                  'information to avoid influencing the respondent’s answer?',
+        choices=CONSINDERED_SENSITIVE_CHOICES)
+    ask_sensitive = models.CharField(
+        max_length=100,
+        help_text='It was possible for respondents to not answer certain '
+                  'questions if they found them to personal/sensitive?',
+        choices=CONSINDERED_SENSITIVE_CHOICES)
+    select_respondents = MultiSelectField(
+        choices=HOW_SELECT_RESPONDENTS_CHOICES,
+        help_text='How did you select respondents?')
+    other = models.CharField(max_length=200, help_text='If other, explain')
+    how_many_respondents = models.CharField(
+        max_length=100,
+        help_text='How many respondents were interviewed/participated?')
+    edit_sheet = models.CharField(
+        max_length=100,
+        help_text='Did you clean/edit the data before uploading it?',
+        choices=CONSINDERED_SENSITIVE_CHOICES)
+    data_cleaning_techniques = MultiSelectField(
+        choices=CLEANING_TECHNIQUES_CHOICES,
+        help_text='Which data cleaning techniques did you use?')
 ```
