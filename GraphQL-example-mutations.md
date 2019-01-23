@@ -167,3 +167,37 @@ mutation file($input: FileMutationInput!) {
   "tags": [{"name": "Aidsfonds"}]
 }}
 ```
+
+* __Mutation for SurveyData.__
+```
+# Mutation:
+mutation surveyData($input: SurveyDataMutationInput!) {
+  surveyData(input: $input) {
+    id
+    haveYouTestedTool
+    whoDidYouTestWith
+    consideredSenstive
+    staffTrained
+    askSensitive
+    selectRespondents
+    other
+    howManyRespondents
+    editSheet
+    dataCleaningTechniques
+  }
+}
+ 
+# Mutation Variable:
+{"input": {
+  "haveYouTestedTool": "Don't know",
+  "whoDidYouTestWith": ["Enumerators"],
+  "consideredSenstive": "Don't know",
+  "staffTrained":  "Don't know",
+  "askSensitive": "Don't know",
+  "selectRespondents": ["Simple random sampling"],
+  "other": "Nothing",
+  "howManyRespondents": "200",
+  "editSheet": "Don't know",
+  "dataCleaningTechniques": ["Check for outliers"]
+}}
+```
