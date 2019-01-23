@@ -106,8 +106,8 @@ mutation file($input: FileMutationInput!) {
 * __Mutation for FileTags.__
 ```
 # Mutation:
-mutation fileSource($input: FileSourceMutationInput!) {
-  fileSource(input: $input) {
+mutation fileTags($input: FileTagsMutationInput!) {
+  fileTags(input: $input) {
     id
     name
   }
