@@ -294,3 +294,54 @@ class SurveyData(models.Model):
         choices=CLEANING_TECHNIQUES_CHOICES,
         help_text='Which data cleaning techniques did you use?')
 ```
+
+* __Mutation to added the SurveyData to the record File .__
+```
+# Mutation:
+mutation file($input: FileMutationInput!) {
+  file(input: $input) {
+    id
+    title
+    description
+    containsSubnationalData
+    organisation
+    maintainer
+    dateOfDataset
+    methodology
+    defineMethodology
+    updateFrequency
+    comments
+    accessibility
+    dataQuality
+    numberOfRows
+    fileTypes
+    location
+    source
+    file
+    surveyData
+  }
+}
+ 
+# Mutation Variable:
+{"input": {
+  "id": 1,
+  "title": "test",
+  "description": "test",
+  "containsSubnationalData": true,
+  "organisation": "test",
+  "maintainer": "test",
+  "dateOfDataset": "2009-01-01",
+  "methodology": "test",
+  "defineMethodology": "tets",
+  "updateFrequency": "test",
+  "comments": "test",
+  "accessibility": "p",
+  "dataQuality": "test",
+  "numberOfRows": 1,
+  "fileTypes": "csv",
+  "location": "1",
+  "source": "1",
+  "file": "datasets/AIDSinfotest.csv",
+  "surveyData": "1"
+}}
+```
