@@ -201,7 +201,7 @@ mutation surveyData($input: SurveyDataMutationInput!) {
   "dataCleaningTechniques": ["Check for outliers"]
 }}
 
-# ---- DESCRIPTION SURVEYDATA----- 
+# ---- DESCRIPTION SURVEYDATA ----- 
 # Default values of the SurveyData
 # Choices Values
 HAVE_TESTED_CHOICES = (
