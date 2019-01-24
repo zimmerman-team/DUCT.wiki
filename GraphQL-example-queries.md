@@ -433,3 +433,79 @@ Order by Date descending, Filter by Geolocation Tag.__
   }
 }
 ```
+
+* __Query for File which has related to Survey Data & Tags.__
+```
+# Query:
+{
+    allFiles {
+      edges {
+        node {
+        entryId
+        title
+        tags {
+          edges {
+            node {
+              entryId
+              name
+            }
+          }
+        }
+        surveyData {
+          entryId
+          haveYouTestedTool
+          whoDidYouTestWith
+          consideredSenstive
+          staffTrained
+          askSensitive
+          selectRespondents
+          other
+          howManyRespondents
+          editSheet
+          dataCleaningTechniques
+        }
+        }
+      }
+    }
+}
+
+# Query Result:
+{
+  "data": {
+    "allFiles": {
+      "edges": [
+        {
+          "node": {
+            "entryId": "1",
+            "title": "test",
+            "tags": {
+              "edges": [
+                {
+                  "node": {
+                    "entryId": "2",
+                    "name": "Aidsfonds"
+                  }
+                }
+              ]
+            },
+            "surveyData": {
+              "entryId": "1",
+              "haveYouTestedTool": "Don't know",
+              "whoDidYouTestWith": "Enumerators",
+              "consideredSenstive": "Don't know",
+              "staffTrained": "Don't know",
+              "askSensitive": "Don't know",
+              "selectRespondents": "Simple random samplimng",
+              "other": "Nothing",
+              "howManyRespondents": "200",
+              "editSheet": "Don't know",
+              "dataCleaningTechniques": "Check for outliers"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+```
