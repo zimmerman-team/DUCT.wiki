@@ -56,3 +56,31 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
   }
 }
 ```
+* __Mutaion of the FileErrorCorrection to find & replace a value of the column__
+```
+# Mutation
+mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
+  fileErrorCorrection(input: $input) {
+    id
+    command
+    result
+  }
+}
+
+# Query variable:
+{"input": {
+  "id": 11,
+  "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"31\\\",\\\"filter_column_heading\\\":\\\"Element Code\\\",\\\"filter_toggle\\\":true,\\\"replace_value\\\":\\\"41\\\",\\\"replace_pressed\\\":true,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":\\\"\\\",\\\"cell_value\\\":\\\"\\\"}}\""
+}}
+
+# Result
+{
+  "data": {
+    "fileErrorCorrection": {
+      "id": 11,
+      "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"31\\\",\\\"filter_column_heading\\\":\\\"Element Code\\\",\\\"filter_toggle\\\":true,\\\"replace_value\\\":\\\"41\\\",\\\"replace_pressed\\\":true,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":\\\"\\\",\\\"cell_value\\\":\\\"\\\"}}\"",
+      "result": "\"{\\\"data_table\\\":\\\"[{\\\\\\\"line no.\\\\\\\": 0, \\\\\\\"index\\\\\\\": \\\\\\\"0\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"41\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2007\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"10\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 1, \\\\\\\"index\\\\\\\": \\\\\\\"1\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"41\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2006\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"1\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 2, \\\\\\\"index\\\\\\\": \\\\\\\"2\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"41\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2005\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"12\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 3, \\\\\\\"index\\\\\\\": \\\\\\\"3\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"41\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2004\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"14\\\\\\\"}]\\\",\\\"total_amount\\\":4,\\\"columns\\\":[\\\"Country or Area\\\",\\\"Element Code\\\",\\\"Element\\\",\\\"Year\\\",\\\"Unit\\\",\\\"Value\\\"],\\\"error_data\\\":{}}\""
+    }
+  }
+}
+```
