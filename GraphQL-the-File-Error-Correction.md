@@ -84,3 +84,31 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
   }
 }
 ```
+* __Mutaion to delete one or more rows__
+```
+# Mutation
+mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
+  fileErrorCorrection(input: $input) {
+    id
+    command
+    result
+  }
+}
+
+# Query variables:
+{"input": {
+  "id": 11,
+  "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"\\\",\\\"filter_column_heading\\\":\\\"\\\",\\\"filter_toggle\\\":false,\\\"replace_value\\\":\\\"\\\",\\\"replace_pressed\\\":false,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":true,\\\"delete_data\\\":{\\\"row_keys\\\":[2]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":\\\"\\\",\\\"cell_value\\\":\\\"\\\"}}\""
+}}
+
+# Result:
+{
+  "data": {
+    "fileErrorCorrection": {
+      "id": 11,
+      "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"\\\",\\\"filter_column_heading\\\":\\\"\\\",\\\"filter_toggle\\\":false,\\\"replace_value\\\":\\\"\\\",\\\"replace_pressed\\\":false,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":true,\\\"delete_data\\\":{\\\"row_keys\\\":[2]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":\\\"\\\",\\\"cell_value\\\":\\\"\\\"}}\"",
+      "result": "\"{\\\"data_table\\\":\\\"[{\\\\\\\"line no.\\\\\\\": 0, \\\\\\\"index\\\\\\\": \\\\\\\"0\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"41\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2007\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"10\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 1, \\\\\\\"index\\\\\\\": \\\\\\\"1\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"41\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2006\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"1\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 2, \\\\\\\"index\\\\\\\": \\\\\\\"2\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"41\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2004\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"14\\\\\\\"}]\\\",\\\"total_amount\\\":3,\\\"columns\\\":[\\\"Country or Area\\\",\\\"Element Code\\\",\\\"Element\\\",\\\"Year\\\",\\\"Unit\\\",\\\"Value\\\"],\\\"error_data\\\":{}}\""
+    }
+  }
+}
+```
