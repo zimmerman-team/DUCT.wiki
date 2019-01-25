@@ -1,4 +1,4 @@
-* __Query of the FileErrorCorrection to command field__
+* __Query of the FileErrorCorrection to get the command field of the existing File__
 ```
 # Query:
 {
