@@ -1,4 +1,4 @@
-* __Query of the FileErrorCorrection to get the command field of the existing File__
+* __Query to get the command field of the existing File__
 ```
 # Query:
 {
@@ -28,7 +28,7 @@
   }
 }
 ```
-* __Mutaion of the FileErrorCorrection to get the result using the command value (copy the value comand to the query variable)__
+* __Mutaion to get the result using the command value (copy the value comand to the query variable)__
 ```
 # Mutation:
 mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
@@ -56,7 +56,7 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
   }
 }
 ```
-* __Mutaion of the FileErrorCorrection to find & replace a value of the column__
+* __Mutaion to find & replace a value of the column__
 ```
 # Mutation
 mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
