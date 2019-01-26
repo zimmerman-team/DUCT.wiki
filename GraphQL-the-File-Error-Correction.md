@@ -69,6 +69,12 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
 }
 
 # Query variable:
+# filter_column_heading = "Element Code" 
+# find_value = "31"
+# replace_value = "41"
+# filter_toggle = true
+# replace_pressed = true
+
 {"input": {
   "id": 11,
   "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"31\\\",\\\"filter_column_heading\\\":\\\"Element Code\\\",\\\"filter_toggle\\\":true,\\\"replace_value\\\":\\\"41\\\",\\\"replace_pressed\\\":true,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":\\\"\\\",\\\"cell_value\\\":\\\"\\\"}}\""
