@@ -74,7 +74,6 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
 # replace_value = "41"
 # filter_toggle = true
 # replace_pressed = true
-
 {"input": {
   "id": 11,
   "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"31\\\",\\\"filter_column_heading\\\":\\\"Element Code\\\",\\\"filter_toggle\\\":true,\\\"replace_value\\\":\\\"41\\\",\\\"replace_pressed\\\":true,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":\\\"\\\",\\\"cell_value\\\":\\\"\\\"}}\""
@@ -103,6 +102,8 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
 }
 
 # Query variables:
+# delete = true
+# delete_data.row_keys = [2]
 {"input": {
   "id": 11,
   "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"\\\",\\\"filter_column_heading\\\":\\\"\\\",\\\"filter_toggle\\\":false,\\\"replace_value\\\":\\\"\\\",\\\"replace_pressed\\\":false,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":true,\\\"delete_data\\\":{\\\"row_keys\\\":[2]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":\\\"\\\",\\\"cell_value\\\":\\\"\\\"}}\""
@@ -132,6 +133,10 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
 }
 
 # Query variable
+# update = true
+# update_data.column = "Country or Area"
+# update_data.line_no = 2
+# update_data.cell_value = 'azil'
 {"input": {
   "id": 11,
   "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"\\\",\\\"filter_column_heading\\\":\\\"\\\",\\\"filter_toggle\\\":false,\\\"replace_value\\\":\\\"\\\",\\\"replace_pressed\\\":false,\\\"error_toggle\\\":false,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":true,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"Country or Area\\\",\\\"line_no\\\":2,\\\"cell_value\\\":\\\"azil\\\"}}\""
@@ -149,7 +154,6 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
 }
 ```
 * __Mutation to check the error data__
-<br/>the value of the toggle_error should true.  
 ```
 # Mutation
 mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
@@ -161,6 +165,7 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
 }
 
 # Query variable:
+# toggle_error = true.
 {"input": {
   "id": 11,
   "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"\\\",\\\"filter_column_heading\\\":\\\"\\\",\\\"filter_toggle\\\":false,\\\"replace_value\\\":\\\"\\\",\\\"replace_pressed\\\":false,\\\"error_toggle\\\":true,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":0,\\\"cell_value\\\":\\\"\\\"}}\""
