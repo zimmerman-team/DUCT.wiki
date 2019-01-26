@@ -1,4 +1,4 @@
-## Process of the File Error Correction should be applied before a mapping process. This process is not working after the File has been mapped.
+The process of the File Error Correction should be applied before a mapping process. This process is not working after the File has been mapped.
 * __Query to get the command field of the existing File__
 ```
 # Query:
