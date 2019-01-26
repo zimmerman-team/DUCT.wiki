@@ -113,8 +113,8 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
   }
 }
 ```
-* __Mutation to update a value of the cell__</br> 
-In this process, we change a value of the cell "Country or Area" with wrong country name is "azil". This is needed to check an error data for next step.  
+* __Mutation to update a value of the cell__
+<br/>In this process, we change a value of the cell "Country or Area" with wrong country name is "azil". This is needed to check an error data for next step.  
 ```
 # Mutation
 mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
