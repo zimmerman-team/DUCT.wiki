@@ -142,3 +142,31 @@ mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
   }
 }
 ```
+* __Mutation to check the error data__
+<br/>the value of the toggle_error should true.  
+```
+# Mutation
+mutation fileErrorCorrection($input: FileErrorCorrectionMutationInput!) {
+  fileErrorCorrection(input: $input) {
+    id
+    command
+    result
+  }
+}
+
+# Query variable:
+{"input": {
+  "id": 11,
+  "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"\\\",\\\"filter_column_heading\\\":\\\"\\\",\\\"filter_toggle\\\":false,\\\"replace_value\\\":\\\"\\\",\\\"replace_pressed\\\":false,\\\"error_toggle\\\":true,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":0,\\\"cell_value\\\":\\\"\\\"}}\""
+}}
+
+# The result can see on the value of error data
+{
+  "data": {
+    "fileErrorCorrection": {
+      "id": 11,
+      "command": "\"{\\\"file_id\\\":11,\\\"start_pos\\\":0,\\\"end_pos\\\":10,\\\"type\\\":\\\"csv\\\",\\\"find_value\\\":\\\"\\\",\\\"filter_column_heading\\\":\\\"\\\",\\\"filter_toggle\\\":false,\\\"replace_value\\\":\\\"\\\",\\\"replace_pressed\\\":false,\\\"error_toggle\\\":true,\\\"error_data\\\":{},\\\"delete\\\":false,\\\"delete_data\\\":{\\\"row_keys\\\":[]},\\\"update\\\":false,\\\"update_data\\\":{\\\"changeHeader\\\":\\\"\\\",\\\"header_value\\\":\\\"\\\",\\\"header_tobe_changed\\\":\\\"\\\",\\\"column\\\":\\\"\\\",\\\"line_no\\\":0,\\\"cell_value\\\":\\\"\\\"}}\"",
+      "result": "\"{\\\"data_table\\\":\\\"[{\\\\\\\"line no.\\\\\\\": 0, \\\\\\\"index\\\\\\\": \\\\\\\"0\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"31\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2007\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"10\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 1, \\\\\\\"index\\\\\\\": \\\\\\\"1\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"31\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2006\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"1\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 2, \\\\\\\"index\\\\\\\": \\\\\\\"2\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"azil\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"31\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2005\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"12\\\\\\\"}, {\\\\\\\"line no.\\\\\\\": 3, \\\\\\\"index\\\\\\\": \\\\\\\"3\\\\\\\", \\\\\\\"Country or Area\\\\\\\": \\\\\\\"Algeria\\\\\\\", \\\\\\\"Element Code\\\\\\\": \\\\\\\"31\\\\\\\", \\\\\\\"Element\\\\\\\": \\\\\\\"Area Harvested\\\\\\\", \\\\\\\"Year\\\\\\\": \\\\\\\"2004\\\\\\\", \\\\\\\"Unit\\\\\\\": \\\\\\\"Ha\\\\\\\", \\\\\\\"Value\\\\\\\": \\\\\\\"14\\\\\\\"}]\\\",\\\"total_amount\\\":4,\\\"columns\\\":[\\\"Country or Area\\\",\\\"Element Code\\\",\\\"Element\\\",\\\"Year\\\",\\\"Unit\\\",\\\"Value\\\"],\\\"error_data\\\":{\\\"error_messages\\\":{\\\"2|Country or Area\\\":\\\"Found a text value instead of the most populous value country.\\\"}}}\""
+    }
+  }
+} 
