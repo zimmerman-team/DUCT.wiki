@@ -1,5 +1,5 @@
 ## Example GraphQL mutations.
-* __Mutation for Mapping.__
+* __Mutation Mapping.__
 ```
 # Mutation:
 mutation mapping($input: MappingMutationInput!) {
