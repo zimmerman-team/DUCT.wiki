@@ -1,7 +1,7 @@
 ## Example GraphQL mutations.
 
 To test this feature user this file:
-- https://github.com/zimmerman-zimmerman/DUCT/blob/develop/ZOOM/samples/two_mesure_values_num.csv
+https://github.com/zimmerman-zimmerman/DUCT/blob/develop/ZOOM/samples/two_mesure_values_num.csv
 
 * __Mutation Mapping.__
 ```
