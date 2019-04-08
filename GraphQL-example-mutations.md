@@ -202,6 +202,7 @@ mutation surveyData($input: SurveyDataMutationInput!) {
   "dataCleaningTechniques": ["Other"],
   "otherCleaningTechnique": "Nothing"
 }}
+
 # ---- DESCRIPTION SURVEYDATA ----- 
 # Default values of the SurveyData
 # Choices Values
