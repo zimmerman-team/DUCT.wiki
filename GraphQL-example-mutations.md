@@ -180,10 +180,11 @@ mutation surveyData($input: SurveyDataMutationInput!) {
     staffTrained
     askSensitive
     selectRespondents
-    other
+    otherRespondent
     howManyRespondents
     editSheet
     dataCleaningTechniques
+    otherCleaningTechnique
   }
 }
  
@@ -194,13 +195,13 @@ mutation surveyData($input: SurveyDataMutationInput!) {
   "consideredSenstive": "Don't know",
   "staffTrained":  "Don't know",
   "askSensitive": "Don't know",
-  "selectRespondents": ["Simple random sampling"],
-  "other": "Nothing",
+  "selectRespondents": ["Other"],
+  "otherRespondent": "Nothing",
   "howManyRespondents": "200",
   "editSheet": "Don't know",
-  "dataCleaningTechniques": ["Check for outliers"]
+  "dataCleaningTechniques": ["Other"],
+  "otherCleaningTechnique": "Nothing"
 }}
-
 # ---- DESCRIPTION SURVEYDATA ----- 
 # Default values of the SurveyData
 # Choices Values
@@ -282,7 +283,9 @@ class SurveyData(models.Model):
     select_respondents = MultiSelectField(
         choices=HOW_SELECT_RESPONDENTS_CHOICES,
         help_text='How did you select respondents?')
-    other = models.CharField(max_length=200, help_text='If other, explain')
+    other_respondent = models.CharField(
+        max_length=200, help_text='If other respondent, explain',
+        null=True, blank=True, default='')
     how_many_respondents = models.CharField(
         max_length=100,
         help_text='How many respondents were interviewed/participated?')
@@ -293,6 +296,9 @@ class SurveyData(models.Model):
     data_cleaning_techniques = MultiSelectField(
         choices=CLEANING_TECHNIQUES_CHOICES,
         help_text='Which data cleaning techniques did you use?')
+    other_cleaning_technique = models.CharField(
+        max_length=200, help_text='If other respondent, explain',
+        null=True, blank=True, default='')
 ```
 
 * __Mutation to added the SurveyData to the record File .__
