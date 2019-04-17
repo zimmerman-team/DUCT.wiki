@@ -352,3 +352,16 @@ mutation file($input: FileMutationInput!) {
   "surveyData": "1"
 }}
 ```
+* __Mutation for Deleting Dataset and all associated fields.__
+```
+# Query:
+mutation fileDelete($input: FileDeleteMutationInput!) {
+  fileDelete(input: $input) {
+    id
+    message 
+  }
+}
+ 
+# Query Variable:
+{"input": {"id": "4"}}
+```
