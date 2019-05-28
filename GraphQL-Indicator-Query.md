@@ -1,1 +1,13 @@
-*_Query filter by accessibility_*
+*__Query filter by accessibility__
+```
+{
+  allIndicators(file_Accessibility: "o", first: 10) {
+    edges {
+      node {
+        entryId
+        name
+      }
+    }
+  }
+}
+```
