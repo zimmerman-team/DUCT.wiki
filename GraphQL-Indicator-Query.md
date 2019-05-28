@@ -1,4 +1,4 @@
-*__Query filter by accessibility__
+__Query filter by accessibility__
 ```
 {
   allIndicators(file_Accessibility: "o", first: 10) {
