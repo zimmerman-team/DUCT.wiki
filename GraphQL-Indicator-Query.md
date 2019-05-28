@@ -1,1 +1,1 @@
-*__Query filter by accessibility__*
+*_Query filter by accessibility_*
